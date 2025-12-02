@@ -5,12 +5,69 @@
     box-sizing: border-box;
 }
 
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    margin: 40px auto;
+    padding: 12px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #00a2ff, #0066ff, #00e1ff, #0099ff);
+    background-size: 300% 300%;
+    transition: 0.4s ease-in-out;
+    width: fit-content;
+}
+
+
+.video-container iframe {
+    border-radius: 12px;
+    transition: 0.4s ease-in-out;
+    box-shadow: 0 0 15px rgba(0, 140, 255, 0.5);
+}
+
+
+.video-container:hover {
+    animation: bordaNeon 4s infinite alternate;
+    transform: scale(1.05);
+}
+
+
+.video-container:hover iframe {
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.9);
+}
+
+
+@keyframes bordaNeon {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+
 body {
     font-family: 'Segoe UI', sans-serif;
     background-color: #ffffff;
     color: #333;
     line-height: 1.6;
 }
+details summary {
+    cursor: pointer;
+    position: relative;
+    padding-left: 25px;
+    font-weight: 600;
+}
+
+details summary::before {
+    content: "▶";
+    position: absolute;
+    left: 0;
+    top: 0;
+    transition: transform 0.3s ease;
+}
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
 
 
 .imagem-topo img {
@@ -195,4 +252,16 @@ summary::before {
 /* Gira automaticamente quando abre */
 details[open] summary::before {
     transform: rotate(90deg);
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    /* Imagem de fundo */
+    background-image: url("img.png");
+    background-size: cover;           /* faz a imagem cobrir toda a tela */
+    background-position: center;      /* centraliza a imagem */
+    background-repeat: no-repeat;     /* evita repetição */
+    background-attachment: fixed;     /* deixa o fundo fixo ao rolar a página */
 }
